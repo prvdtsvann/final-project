@@ -3,6 +3,7 @@ package api
 import (
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -64,8 +65,6 @@ func NextDate(now time.Time, dstart string, repeat string) (string, error) {
 }
 
 func nextDateHandler(w http.ResponseWriter, r *http.Request) {
-	defer r.Body.Close()
-
 	query := r.URL.Query()
 
 	nowStr := query.Get("now")
@@ -86,5 +85,7 @@ func nextDateHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(resultDate))
+	if _, err := w.Write([]byte(resultDate)); err != nil {
+		log.Printf("failed to get response")
+	}
 }

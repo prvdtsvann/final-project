@@ -8,24 +8,7 @@ import (
 	"github.com/prvdtsvaan/final-project/pkg/db"
 )
 
-func taskHandler(w http.ResponseWriter, r *http.Request) {
-	switch r.Method {
-	case http.MethodGet:
-		handleGetTask(w, r)
-	case http.MethodPost:
-		handleAddTask(w, r)
-	case http.MethodPut:
-		handleUpdateTask(w, r)
-	case http.MethodDelete:
-		handleDeleteTask(w, r)
-	default:
-		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
-	}
-}
-
 func handleAddTask(w http.ResponseWriter, r *http.Request) {
-	defer r.Body.Close()
-
 	var task db.Task
 	if err := json.NewDecoder(r.Body).Decode(&task); err != nil {
 		writeError(w, "invalid json: "+err.Error(), http.StatusBadRequest)
@@ -70,8 +53,6 @@ func handleGetTask(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleUpdateTask(w http.ResponseWriter, r *http.Request) {
-	defer r.Body.Close()
-
 	var task db.Task
 	if err := json.NewDecoder(r.Body).Decode(&task); err != nil {
 		writeError(w, "invalid json: "+err.Error(), http.StatusBadRequest)

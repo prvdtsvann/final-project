@@ -32,7 +32,7 @@ func NewServer(webDir string, logger *log.Logger, addr string) *Server {
 	}
 }
 
-func (s *Server) Listen() error {
+func (s *Server) Run() error {
 	s.Logger.Printf("Server is running on: %s", s.Addr)
 	return s.HTTP.ListenAndServe()
 }

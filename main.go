@@ -32,7 +32,7 @@ func main() {
 	logger := log.New(os.Stdout, "server: ", log.LstdFlags)
 	s := server.NewServer("./web", logger, port)
 
-	if err := s.Listen(); err != nil {
+	if err := s.Run(); err != nil {
 		logger.Fatalf("server error: %v", err)
 	}
 }

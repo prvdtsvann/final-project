@@ -8,11 +8,6 @@ import (
 )
 
 func taskDoneHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		writeError(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
 	id := r.URL.Query().Get("id")
 	if id == "" {
 		writeError(w, "required ID", http.StatusBadRequest)
